@@ -11,7 +11,11 @@ import {
   CheckCircle2,
   ArrowRight,
   Github,
-  FileText
+  FileText,
+  Mail,
+  BarChart3,
+  Users,
+  Code2
 } from 'lucide-react'
 
 const About = () => {
@@ -78,13 +82,13 @@ const About = () => {
   ]
 
   const techStack = [
-    { name: 'Linux Kernel Module', description: '内核模块开发' },
-    { name: 'Windows WDF/WDM', description: 'Windows驱动框架' },
-    { name: 'DCT Algorithm', description: '离散余弦变换' },
-    { name: 'SIMD Optimization', description: '向量化优化' },
-    { name: 'React 18 + TypeScript', description: '现代化前端' },
-    { name: 'FastAPI', description: '高性能后端' },
-    { name: 'WebRTC', description: '实时媒体流' },
+    { name: 'Linux Kernel Module', description: '内核模块开发', gradient: 'from-blue-50 to-cyan-50', border: 'border-blue-200', text: 'text-blue-800' },
+    { name: 'Windows WDF/WDM', description: 'Windows驱动框架', gradient: 'from-purple-50 to-pink-50', border: 'border-purple-200', text: 'text-purple-800' },
+    { name: 'DCT Algorithm', description: '离散余弦变换', gradient: 'from-green-50 to-emerald-50', border: 'border-green-200', text: 'text-green-800' },
+    { name: 'SIMD Optimization', description: '向量化优化', gradient: 'from-yellow-50 to-orange-50', border: 'border-yellow-200', text: 'text-yellow-800' },
+    { name: 'React 18 + TypeScript', description: '现代化前端', gradient: 'from-indigo-50 to-blue-50', border: 'border-indigo-200', text: 'text-indigo-800' },
+    { name: 'FastAPI', description: '高性能后端', gradient: 'from-red-50 to-pink-50', border: 'border-red-200', text: 'text-red-800' },
+    { name: 'WebRTC', description: '实时媒体流', gradient: 'from-teal-50 to-cyan-50', border: 'border-teal-200', text: 'text-teal-800' },
   ]
 
   const workflow = [
@@ -289,14 +293,14 @@ const About = () => {
             {techStack.map((tech, index) => (
               <motion.div
                 key={index}
-                className="bg-gradient-to-br from-slate-50 to-blue-50 rounded-xl p-4 border border-slate-200"
+                className={`bg-gradient-to-br ${tech.gradient} rounded-xl p-4 border-2 ${tech.border} hover:shadow-lg transition-all duration-300`}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.9 + index * 0.05 }}
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.05, y: -3 }}
               >
-                <h4 className="font-bold text-slate-800 mb-1">{tech.name}</h4>
-                <p className="text-sm text-slate-600">{tech.description}</p>
+                <h4 className={`font-bold ${tech.text} mb-1`}>{tech.name}</h4>
+                <p className={`text-sm ${tech.text} opacity-70`}>{tech.description}</p>
               </motion.div>
             ))}
           </div>
@@ -311,52 +315,160 @@ const About = () => {
         transition={{ delay: 1 }}
       >
         <div className="grid md:grid-cols-2 gap-8">
-          <div>
-            <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
-              <FileText className="w-6 h-6 text-blue-600" />
-              项目信息
-            </h3>
-            <ul className="space-y-2 text-slate-700">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-green-600" />
-                <span><strong>项目名称：</strong>Proj412-Image-watermark</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-green-600" />
-                <span><strong>版本：</strong>v1.0.0</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-green-600" />
-                <span><strong>许可证：</strong>MIT License</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-green-600" />
-                <span><strong>开发语言：</strong>C/C++, Python, TypeScript</span>
-              </li>
-            </ul>
+          {/* 左侧：项目信息 */}
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <FileText className="w-6 h-6 text-blue-600" />
+                项目信息
+              </h3>
+              <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+                <ul className="space-y-3 text-slate-700">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <span className="font-semibold text-slate-800">项目名称：</span>
+                      <span className="text-slate-600">Proj412-Image-watermark</span>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <span className="font-semibold text-slate-800">版本：</span>
+                      <span className="text-slate-600">v1.0.0</span>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <span className="font-semibold text-slate-800">许可证：</span>
+                      <span className="text-slate-600">MIT License</span>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <span className="font-semibold text-slate-800">开发语言：</span>
+                      <span className="text-slate-600">C/C++, Python, TypeScript</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            {/* 技术支持与反馈 */}
+            <div>
+              <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <Mail className="w-6 h-6 text-blue-600" />
+                技术支持与反馈
+              </h3>
+              <div className="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 rounded-xl p-5 border-2 border-blue-200 shadow-sm">
+                <p className="text-sm text-slate-700 leading-relaxed mb-4">
+                  我们致力于持续改进系统功能与用户体验。如您在使用过程中遇到技术问题、有功能建议或希望参与项目贡献，欢迎通过以下方式与我们取得联系。
+                </p>
+                <a 
+                  href="mailto:kaoshen@mail.dlut.cn" 
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-lg border border-blue-200 text-sm font-medium text-blue-700 hover:text-blue-900 hover:bg-blue-50 hover:border-blue-300 transition-all shadow-sm"
+                >
+                  <Mail className="w-4 h-4" />
+                  kaoshen@mail.dlut.cn
+                </a>
+              </div>
+            </div>
           </div>
-          <div>
-            <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
-              <Github className="w-6 h-6 text-slate-700" />
-              相关链接
-            </h3>
-            <div className="space-y-3">
-              <motion.a
-                href="#"
-                className="block p-4 bg-white rounded-xl border border-slate-200 hover:border-blue-500 hover:shadow-lg transition-all"
-                whileHover={{ x: 5 }}
-              >
-                <div className="font-semibold text-slate-800">项目文档</div>
-                <div className="text-sm text-slate-600 mt-1">查看完整的技术文档和API说明</div>
-              </motion.a>
-              <motion.a
-                href="#"
-                className="block p-4 bg-white rounded-xl border border-slate-200 hover:border-blue-500 hover:shadow-lg transition-all"
-                whileHover={{ x: 5 }}
-              >
-                <div className="font-semibold text-slate-800">GitHub 仓库</div>
-                <div className="text-sm text-slate-600 mt-1">访问源代码和贡献指南</div>
-              </motion.a>
+          
+          {/* 右侧：相关链接和项目统计 */}
+          <div className="space-y-6">
+            {/* 相关链接 */}
+            <div>
+              <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <Github className="w-6 h-6 text-slate-700" />
+                相关链接
+              </h3>
+              <div className="space-y-3">
+                <motion.a
+                  href="https://github.com/kaoshenjuanwang/proj412-ImageGuard/blob/master/README.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block p-5 bg-white rounded-xl border-2 border-slate-200 hover:border-blue-500 hover:shadow-lg transition-all group"
+                  whileHover={{ x: 5, scale: 1.02 }}
+                >
+                  <div className="flex items-center gap-3 mb-2">
+                    <FileText className="w-5 h-5 text-blue-600 group-hover:text-blue-700 transition-colors" />
+                    <div className="font-semibold text-slate-800 group-hover:text-blue-700 transition-colors">项目文档</div>
+                  </div>
+                  <div className="text-sm text-slate-600 ml-8">查看完整的技术文档和API说明</div>
+                </motion.a>
+                <motion.a
+                  href="https://github.com/kaoshenjuanwang/proj412-ImageGuard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block p-5 bg-white rounded-xl border-2 border-slate-200 hover:border-blue-500 hover:shadow-lg transition-all group"
+                  whileHover={{ x: 5, scale: 1.02 }}
+                >
+                  <div className="flex items-center gap-3 mb-2">
+                    <Github className="w-5 h-5 text-slate-700 group-hover:text-blue-700 transition-colors" />
+                    <div className="font-semibold text-slate-800 group-hover:text-blue-700 transition-colors">GitHub 仓库</div>
+                  </div>
+                  <div className="text-sm text-slate-600 ml-8">访问源代码和贡献指南</div>
+                </motion.a>
+              </div>
+            </div>
+
+            {/* 项目统计 */}
+            <div>
+              <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <BarChart3 className="w-6 h-6 text-purple-600" />
+                项目统计
+              </h3>
+              <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+                <div className="grid grid-cols-3 gap-3">
+                  <motion.div
+                    className="p-4 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-lg border border-blue-200"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 1.1 }}
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <Code2 className="w-4 h-4 text-blue-600" />
+                      <span className="text-xs font-semibold text-blue-700">代码量</span>
+                    </div>
+                    <div className="text-xl font-bold text-blue-800">12K+</div>
+                    <div className="text-xs text-blue-600 mt-1">行代码</div>
+                  </motion.div>
+                  
+                  <motion.div
+                    className="p-4 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg border border-purple-200"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 1.15 }}
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <Users className="w-4 h-4 text-purple-600" />
+                      <span className="text-xs font-semibold text-purple-700">贡献者</span>
+                    </div>
+                    <div className="text-xl font-bold text-purple-800">1</div>
+                    <div className="text-xs text-purple-600 mt-1">独立开发</div>
+                  </motion.div>
+                  
+                  <motion.div
+                    className="p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg border border-green-200"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 1.2 }}
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <FileText className="w-4 h-4 text-green-600" />
+                      <span className="text-xs font-semibold text-green-700">文档</span>
+                    </div>
+                    <div className="text-xl font-bold text-green-800">5K+</div>
+                    <div className="text-xs text-green-600 mt-1">行文档</div>
+                  </motion.div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -64,7 +64,7 @@ const Layout = () => {
                 animate={{ opacity: 1, x: 0 }}
               >
                 <div className="font-bold text-xl bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                  KernelMark
+                  ImageGuard
                 </div>
                 <div className="text-xs text-slate-500 font-medium">v1.0.0</div>
               </motion.div>
@@ -126,7 +126,7 @@ const Layout = () => {
           <div className="text-xs text-slate-500 text-center">
             {sidebarOpen && (
               <>
-                <div className="font-semibold mb-1">KernelMark v1.0.0</div>
+                <div className="font-semibold mb-1">ImageGuard v1.0.0</div>
                 <div>© 2025 Proj412</div>
               </>
             )}

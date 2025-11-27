@@ -72,7 +72,7 @@ const Dashboard = () => {
         animate={{ opacity: 1, y: 0 }}
       >
         <div className="relative z-10">
-          <h2 className="text-3xl font-bold mb-2">欢迎使用 KernelMark</h2>
+          <h2 className="text-3xl font-bold mb-2">欢迎使用 ImageGuard</h2>
           <p className="text-blue-100 text-lg">
             操作系统内核级图像水印系统 · 在数据源头实现设备指纹绑定
           </p>

@@ -177,7 +177,7 @@ const Extract = () => {
             <div className="grid lg:grid-cols-2 gap-6">
               {/* 图像预览 */}
               <motion.div 
-                className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl overflow-hidden shadow-inner"
+                className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl overflow-hidden shadow-inner flex items-center justify-center min-h-[400px]"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2 }}
@@ -185,51 +185,64 @@ const Extract = () => {
                 <img
                   src={extractedImage}
                   alt="提取的图像"
-                  className="w-full h-full object-contain max-h-96 p-2"
+                  className="w-full h-full object-contain max-h-[400px] p-4"
                 />
               </motion.div>
 
               {/* 提取信息 */}
-              <div className="space-y-4">
+              <div className="flex flex-col h-full">
                 {extractResult.hasWatermark ? (
-                  <>
-                    <InfoItem
-                      icon={Network}
-                      label="MAC地址"
-                      value={extractResult.mac}
-                      color="text-blue-600"
-                    />
-                    <InfoItem
-                      icon={Cpu}
-                      label="CPU ID"
-                      value={extractResult.cpuId}
-                      color="text-purple-600"
-                    />
-                    <InfoItem
-                      icon={FileImage}
-                      label="计算机名"
-                      value={extractResult.computerName}
-                      color="text-indigo-600"
-                    />
-                    <InfoItem
-                      icon={Clock}
-                      label="时间戳"
-                      value={extractResult.timestamp}
-                      color="text-orange-600"
-                    />
-                    <InfoItem
-                      icon={ShieldCheck}
-                      label="校验和"
-                      value={extractResult.checksum}
-                      color="text-green-600"
-                    />
-                    <InfoItem
-                      icon={FileImage}
-                      label="自定义防伪水印"
-                      value={extractResult.customText && extractResult.customText !== 'N/A' ? extractResult.customText : 'N/A'}
-                      color="text-pink-600"
-                    />
-                    <div className={`border-2 rounded-xl p-4 ${
+                  <div className="grid grid-cols-1 gap-3 flex-1">
+                    {/* 第一行：MAC地址和CPU ID */}
+                    <div className="grid grid-cols-2 gap-3">
+                      <InfoItem
+                        icon={Network}
+                        label="MAC地址"
+                        value={extractResult.mac}
+                        color="text-blue-600"
+                      />
+                      <InfoItem
+                        icon={Cpu}
+                        label="CPU ID"
+                        value={extractResult.cpuId}
+                        color="text-purple-600"
+                      />
+                    </div>
+                    
+                    {/* 第二行：计算机名和时间戳 */}
+                    <div className="grid grid-cols-2 gap-3">
+                      <InfoItem
+                        icon={FileImage}
+                        label="计算机名"
+                        value={extractResult.computerName}
+                        color="text-indigo-600"
+                      />
+                      <InfoItem
+                        icon={Clock}
+                        label="时间戳"
+                        value={extractResult.timestamp}
+                        color="text-orange-600"
+                      />
+                    </div>
+                    
+                    {/* 第三行：校验和和自定义水印 */}
+                    <div className="grid grid-cols-2 gap-3">
+                      <InfoItem
+                        icon={ShieldCheck}
+                        label="校验和"
+                        value={extractResult.checksum}
+                        color="text-green-600"
+                      />
+                      <InfoItem
+                        icon={FileImage}
+                        label="自定义防伪水印"
+                        value={extractResult.customText && extractResult.customText !== 'N/A' ? extractResult.customText : 'N/A'}
+                        color="text-pink-600"
+                      />
+                    </div>
+                    
+                    {/* 验证状态 - 占据整行 */}
+                    <div className={`border-2 rounded-xl p-4 mt-auto ${
                       extractResult.verified 
                         ? 'bg-green-50 border-green-200' 
                         : 'bg-yellow-50 border-yellow-200'
@@ -256,11 +269,11 @@ const Extract = () => {
                         </div>
                       </div>
                     </div>
-                  </>
+                  </div>
                 ) : (
-                  <div className="bg-red-50 border-2 border-red-200 rounded-xl p-6">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center">
+                  <div className="bg-red-50 border-2 border-red-200 rounded-xl p-6 flex-1 flex items-center">
+                    <div className="flex items-center gap-3 w-full">
+                      <div className="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center flex-shrink-0">
                         <AlertCircle className="w-6 h-6 text-white" />
                       </div>
                       <div>
@@ -291,24 +304,24 @@ interface InfoItemProps {
 const InfoItem = ({ icon: Icon, label, value, color }: InfoItemProps) => {
   return (
     <motion.div 
-      className="bg-gradient-to-br from-slate-50 to-white rounded-xl p-4 border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all group"
-      whileHover={{ scale: 1.02, x: 5 }}
-      initial={{ opacity: 0, x: -10 }}
-      animate={{ opacity: 1, x: 0 }}
+      className="bg-gradient-to-br from-slate-50 to-white rounded-xl p-3 border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all group h-full"
+      whileHover={{ scale: 1.02, y: -2 }}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <div className="flex items-center gap-3">
-        <motion.div 
-          className={`w-10 h-10 bg-gradient-to-br from-white to-slate-100 rounded-lg flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow ${color}`}
-          whileHover={{ rotate: [0, -5, 5, -5, 0] }}
-          transition={{ duration: 0.5 }}
-        >
-          <Icon className="w-5 h-5" />
-        </motion.div>
-        <div className="flex-1">
-          <div className="text-sm text-slate-600 mb-1 font-medium">{label}</div>
-          <div className={`font-mono font-semibold break-all ${color}`}>{value}</div>
+      <div className="flex flex-col h-full">
+        <div className="flex items-center gap-2 mb-2">
+          <motion.div 
+            className={`w-8 h-8 bg-gradient-to-br from-white to-slate-100 rounded-lg flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow flex-shrink-0 ${color}`}
+            whileHover={{ rotate: [0, -5, 5, -5, 0] }}
+            transition={{ duration: 0.5 }}
+          >
+            <Icon className="w-4 h-4" />
+          </motion.div>
+          <div className="text-xs text-slate-600 font-medium">{label}</div>
         </div>
+        <div className={`font-mono text-sm font-semibold break-all ${color} line-clamp-2`}>{value}</div>
       </div>
     </motion.div>
   )

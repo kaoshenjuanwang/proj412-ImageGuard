@@ -35,7 +35,7 @@ const Welcome = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4 py-8 relative overflow-y-auto">
       {/* 背景装饰 */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
@@ -87,11 +87,11 @@ const Welcome = () => {
       >
         {/* Logo和标题 */}
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-6"
           variants={itemVariants}
         >
           <motion.div
-            className="inline-block mb-6"
+            className="inline-block mb-4"
             animate={{
               rotate: [0, 10, -10, 0],
               scale: [1, 1.1, 1],
@@ -102,37 +102,37 @@ const Welcome = () => {
               repeatDelay: 3,
             }}
           >
-            <div className="w-24 h-24 mx-auto bg-gradient-to-br from-blue-600 to-indigo-600 rounded-3xl flex items-center justify-center shadow-2xl">
-              <Shield className="w-12 h-12 text-white" />
+            <div className="w-20 h-20 mx-auto bg-gradient-to-br from-blue-600 to-indigo-600 rounded-3xl flex items-center justify-center shadow-2xl">
+              <Shield className="w-10 h-10 text-white" />
             </div>
           </motion.div>
           
           <motion.h1
-            className="text-6xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent break-all leading-tight"
             variants={itemVariants}
           >
-            KernelMark
+            ImageGuard
           </motion.h1>
           
           <motion.p
-            className="text-2xl text-slate-700 font-semibold mb-2"
+            className="text-lg sm:text-xl text-slate-700 font-semibold mb-1"
             variants={itemVariants}
           >
             操作系统内核级图像水印系统
           </motion.p>
           
           <motion.p
-            className="text-lg text-slate-600 font-medium"
+            className="text-sm sm:text-base text-slate-600 font-medium mb-2"
             variants={itemVariants}
           >
             在数据源头实现设备指纹绑定 · 零拷贝 · 低延迟 · 跨平台
           </motion.p>
           
           <motion.div
-            className="mt-4 flex items-center justify-center gap-2 text-sm text-slate-500"
+            className="flex items-center justify-center gap-2 text-xs text-slate-500"
             variants={itemVariants}
           >
-            <span className="px-3 py-1 bg-white/50 rounded-full border border-slate-200">v1.0.0</span>
+            <span className="px-2 py-1 bg-white/50 rounded-full border border-slate-200">v1.0.0</span>
             <span>·</span>
             <span>MIT License</span>
           </motion.div>
@@ -140,7 +140,7 @@ const Welcome = () => {
 
         {/* 特性展示 */}
         <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12"
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"
           variants={itemVariants}
         >
           {features.map((feature, index) => {
@@ -148,51 +148,141 @@ const Welcome = () => {
             return (
               <motion.div
                 key={index}
-                className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-slate-200"
+                className="bg-white/80 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-slate-200"
                 whileHover={{ scale: 1.05, y: -5 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <div className={`w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center shadow-lg`}>
-                  <Icon className="w-8 h-8 text-white" />
+                <div className={`w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center shadow-lg`}>
+                  <Icon className="w-6 h-6 text-white" />
                 </div>
-                <p className="text-center font-semibold text-slate-700">{feature.text}</p>
+                <p className="text-center text-sm font-semibold text-slate-700">{feature.text}</p>
               </motion.div>
             )
           })}
         </motion.div>
 
+        {/* 核心维度 */}
+        <motion.div
+          className="mb-6"
+          variants={itemVariants}
+        >
+          <motion.h2
+            className="text-xl font-bold text-center text-slate-800 mb-4"
+            variants={itemVariants}
+          >
+            核心维度
+          </motion.h2>
+          
+          <div className="grid md:grid-cols-3 gap-4">
+            {/* 第一维度：内核原生 */}
+            <motion.div
+              className="bg-white/90 backdrop-blur-sm rounded-xl p-4 shadow-xl border-2 border-blue-200 hover:border-blue-400 transition-all"
+              whileHover={{ y: -3, scale: 1.01 }}
+              variants={itemVariants}
+            >
+              <div className="flex items-start gap-3 mb-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg">
+                  <Cpu className="w-5 h-5 text-white" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-base font-bold text-slate-800 mb-0.5">内核原生</h3>
+                  <p className="text-xs text-blue-600 font-semibold">Kernel Native</p>
+                </div>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed mb-2">
+                打破传统应用层惯例，直接下沉到 <span className="font-semibold text-blue-700">Ring 0</span> 最高特权级。
+              </p>
+              <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-2 border border-blue-200">
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  在 <span className="font-bold text-blue-700">Linux V4L2</span> 和 <span className="font-bold text-blue-700">Windows WDF</span> 驱动框架中构建拦截层，实现系统级 I/O 的<span className="font-bold text-blue-700">零拷贝（Zero-Copy）</span>接管。
+                </p>
+              </div>
+            </motion.div>
+
+            {/* 第二维度：极致性能 */}
+            <motion.div
+              className="bg-white/90 backdrop-blur-sm rounded-xl p-4 shadow-xl border-2 border-purple-200 hover:border-purple-400 transition-all"
+              whileHover={{ y: -3, scale: 1.01 }}
+              variants={itemVariants}
+            >
+              <div className="flex items-start gap-3 mb-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg">
+                  <Zap className="w-5 h-5 text-white" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-base font-bold text-slate-800 mb-0.5">极致性能</h3>
+                  <p className="text-xs text-purple-600 font-semibold">Extreme Performance</p>
+                </div>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed mb-2">
+                算法定点数重构，手写 <span className="font-semibold text-purple-700">AVX2</span> 和 <span className="font-semibold text-purple-700">NEON</span> 向量化指令。
+              </p>
+              <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-2 border border-purple-200">
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  <span className="font-bold text-purple-700">1080p@60fps</span> 环境下，单帧延迟 <span className="font-bold">3.2ms</span>，CPU 占用 <span className="font-bold">&lt;10%</span>
+                </p>
+              </div>
+            </motion.div>
+
+            {/* 第三维度：物理确权 */}
+            <motion.div
+              className="bg-white/90 backdrop-blur-sm rounded-xl p-4 shadow-xl border-2 border-green-200 hover:border-green-400 transition-all"
+              whileHover={{ y: -3, scale: 1.01 }}
+              variants={itemVariants}
+            >
+              <div className="flex items-start gap-3 mb-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-green-600 to-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg">
+                  <Shield className="w-5 h-5 text-white" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-base font-bold text-slate-800 mb-0.5">物理确权</h3>
+                  <p className="text-xs text-green-600 font-semibold">Hardware Binding</p>
+                </div>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed mb-2">
+                直接读取 <span className="font-semibold text-green-700">CPUID</span> 和网卡物理 <span className="font-semibold text-green-700">MAC 地址</span>，不可篡改的硬件特征。
+              </p>
+              <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-2 border border-green-200">
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  将硬件特征熔铸进图像的频域系数中，实现<span className="font-bold text-green-700">司法取证级</span>的溯源能力。
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
+
         {/* 操作按钮 */}
         <motion.div
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-4"
           variants={itemVariants}
         >
           <motion.button
             onClick={() => navigate('/app/dashboard')}
-            className="group px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl font-bold text-lg shadow-2xl shadow-blue-500/50 flex items-center gap-3"
+            className="group px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-bold text-base shadow-xl shadow-blue-500/50 flex items-center gap-2"
             whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(59, 130, 246, 0.4)' }}
             whileTap={{ scale: 0.95 }}
           >
             <span>开始使用</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </motion.button>
 
           <motion.button
             onClick={() => navigate('/app/about')}
-            className="px-8 py-4 bg-white text-slate-700 rounded-2xl font-bold text-lg shadow-lg border-2 border-slate-200 flex items-center gap-3 hover:border-blue-500 hover:text-blue-600"
+            className="px-6 py-3 bg-white text-slate-700 rounded-xl font-bold text-base shadow-lg border-2 border-slate-200 flex items-center gap-2 hover:border-blue-500 hover:text-blue-600"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <Info className="w-5 h-5" />
+            <Info className="w-4 h-4" />
             <span>了解项目</span>
           </motion.button>
         </motion.div>
 
         {/* 底部信息 */}
         <motion.div
-          className="text-center mt-12 text-slate-500"
+          className="text-center mt-4 text-slate-500"
           variants={itemVariants}
         >
-          <p className="text-sm mb-2">Proj412-Image-watermark | KernelMark v1.0.0</p>
+          <p className="text-xs mb-1">Proj412-Image-watermark | ImageGuard v1.0.0</p>
           <p className="text-xs">© 2025 Proj412. All rights reserved.</p>
         </motion.div>
       </motion.div>

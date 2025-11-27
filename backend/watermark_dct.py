@@ -116,10 +116,47 @@ def encode_fingerprint_to_watermark(mac, cpu_id, timestamp, computer_name, check
     # 计算机名 (16 bytes)
     try:
         if computer_name:
-            name_bytes = computer_name.encode('utf-8')[:16]
+            # 智能截断：确保不超过16字节，但不截断多字节UTF-8字符
+            # 先尝试编码，如果超过16字节则智能截断
+            name_bytes = computer_name.encode('utf-8')
+            original_len = len(name_bytes)
+            
+            if len(name_bytes) > 16:
+                # 从字符串层面截断，确保不超过16字节
+                # 逐步减少字符，直到编码后不超过16字节
+                max_len = len(computer_name)
+                for i in range(max_len, 0, -1):
+                    test_str = computer_name[:i]
+                    test_bytes = test_str.encode('utf-8')
+                    if len(test_bytes) <= 16:
+                        name_bytes = test_bytes
+                        break
+                else:
+                    # 如果所有字符都超过16字节（不太可能），截断到15字节
+                    name_bytes = name_bytes[:15]
+                    # 确保不截断多字节字符
+                    while len(name_bytes) > 0 and (name_bytes[-1] & 0xC0) == 0x80:
+                        name_bytes = name_bytes[:-1]
+            
+            # 验证：确保不超过16字节
+            if len(name_bytes) > 16:
+                name_bytes = name_bytes[:16]
+                # 再次确保不截断多字节字符
+                while len(name_bytes) > 0 and (name_bytes[-1] & 0xC0) == 0x80:
+                    name_bytes = name_bytes[:-1]
+            
+            # 写入字节
             for i in range(len(name_bytes)):
                 watermark[pos] = name_bytes[i]
                 pos += 1
+            
+            # 调试信息：如果原始长度超过16字节，记录截断信息
+            if original_len > 16:
+                try:
+                    decoded = name_bytes.decode('utf-8')
+                    print(f"DEBUG: 计算机名被截断: '{computer_name}' -> '{decoded}' (原始{original_len}字节 -> {len(name_bytes)}字节)")
+                except:
+                    pass
         # 填充到16字节
         while pos < 6 + 8 + 8 + 16:
             watermark[pos] = 0
@@ -234,14 +271,18 @@ def decode_watermark_to_fingerprint(watermark):
         # 移除尾部的0字节，然后解码
         name_clean = name_bytes.rstrip(b'\x00')
         if len(name_clean) > 0:
-            computer_name = name_clean.decode('utf-8', errors='ignore').strip()
+            # 使用 errors='replace' 而不是 'ignore'，这样损坏的字节会被替换而不是忽略
+            # 但更好的方法是找到最后一个完整的UTF-8字符边界
+            computer_name = name_clean.decode('utf-8', errors='replace').strip()
+            # 移除替换字符（如果有）
+            computer_name = computer_name.replace('\ufffd', '')
             # 如果解码后为空，使用N/A
             if not computer_name:
                 computer_name = 'N/A'
         else:
             computer_name = 'N/A'
     except Exception as e:
-        print(f"解码计算机名失败: {e}")
+        print(f"解码计算机名失败: {e}, name_bytes={name_bytes.hex()}")
         computer_name = 'N/A'
     pos += 16
     
@@ -532,14 +573,24 @@ def extract_watermark_dct(image_array, strength=5, watermark_len=256):
     # 将位序列转换为字节（必须与嵌入时的顺序完全一致）
     # 嵌入时：从最低位到最高位（LSB first）
     # 提取时：也要从最低位到最高位重组
+    
+    # 确保位序列长度足够
+    expected_bits = watermark_len * 8
+    if len(watermark_bits) < expected_bits:
+        # 如果提取的位数不足，补0
+        watermark_bits.extend([0] * (expected_bits - len(watermark_bits)))
+    elif len(watermark_bits) > expected_bits:
+        # 如果提取的位数过多，截断
+        watermark_bits = watermark_bits[:expected_bits]
+    
     watermark_bytes = bytearray()
-    for i in range(0, len(watermark_bits), 8):
+    for i in range(0, expected_bits, 8):
         byte = 0
         for j in range(8):
-            if i + j < len(watermark_bits):
-                # 嵌入时：bit = (byte >> j) & 1，所以提取时：byte |= (bit << j)
-                # j=0是最低位，j=7是最高位
-                byte |= (watermark_bits[i + j] << j)
+            # 嵌入时：bit = (byte >> j) & 1，所以提取时：byte |= (bit << j)
+            # j=0是最低位，j=7是最高位
+            bit = watermark_bits[i + j]
+            byte |= (bit << j)
         watermark_bytes.append(byte)
     
     return bytes(watermark_bytes[:watermark_len])
