@@ -1,0 +1,49 @@
+# 编译产物
+*.o
+*.ko
+*.mod
+*.mod.c
+*.symvers
+*.order
+*.cmd
+.tmp_versions/
+Module.symvers
+modules.order
+
+# 用户空间可执行文件
+userspace/watermark_tool
+userspace/test_capture
+userspace/*.o
+
+# 测试输出
+tests/*.out
+tests/*.log
+*.trace
+watermark_trace_*.txt
+
+# 构建目录
+build/*.o
+build/*.ko
+
+# 编辑器文件
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.bak
+*.log
+
+# Windows编译产物
+*.obj
+*.exe
+*.pdb
+*.ilk
+
