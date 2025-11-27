@@ -6,8 +6,8 @@
 
 **赛事名称**：2025年OS东北区域赛-功能挑战赛道  
 **项目编号**：Proj412  
-**项目名称**：ImageGuard - 基于操作系统内核的图像水印系统
-**项目演示视频链接**：
+**项目名称**：ImageGuard - 基于操作系统内核的图像水印系统  
+**项目演示视频链接**：proj412-演示视频.mp4 链接: https://pan.baidu.com/s/1iqNyZJtR621npVGz73KEKQ?pwd=wica 提取码: wica
 
 ### 项目描述
 
